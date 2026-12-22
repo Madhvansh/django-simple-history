@@ -1,0 +1,51 @@
+name: PR triage
+
+# Merges each open pull request onto one fixed commit of upstream main and tests
+# the result. No secrets, no token permissions, no caches.
+
+on:
+  push:
+    branches: [triage]
+
+permissions: {}
+
+env:
+  BASE_SHA: 2ab3ee4cb81f6dab3add20c774b0572c8d40adeb
+
+jobs:
+  pr:
+    name: PR ${{ matrix.pr }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        pr:
+          [0, 736, 798, 920, 1055, 1169, 1187, 1264, 1282, 1297, 1303, 1312,
+           1359, 1387, 1390, 1434, 1438, 1448, 1452, 1492, 1494, 1554, 1558,
+           1590, 1593, 1596, 1597, 1601, 1635, 1645, 1646, 1653, 1654, 1657,
+           1660, 1661, 1664, 1666, 1668, 1670, 1672, 1673, 1675, 1678]
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: |
+            3.10
+            3.13
+            3.15
+          allow-prereleases: true
+      - name: Fetch harness
+        run: >-
+          git clone -q --depth 1 --branch triage
+          "https://github.com/${GITHUB_REPOSITORY}.git" harness-branch
+      - name: Triage
+        env:
+          PR: ${{ matrix.pr }}
+        run: python3.13 -I harness-branch/harness/triage.py
+      - name: Keep results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pr-${{ matrix.pr }}
+          path: out/
+          retention-days: 90
