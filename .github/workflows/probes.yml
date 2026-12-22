@@ -22,13 +22,9 @@ jobs:
       fail-fast: false
       matrix:
         case:
-          - reverse-add-excluded-fields
-          - delete-with-history-router
-          - diff-custom-user-id-1597
-          - late-field-with-m2m-1597
-          - m2m-multidb-suggested
-          - reverse-one-to-one-suggested
-          - rebase-1492-by-hand
+          - change-reason-foreign-key
+          - reverse-m2m-compatibility
+          - diff-numpy-shapes
     steps:
       - uses: actions/setup-python@v7
         with:
@@ -50,7 +46,6 @@ jobs:
           retention-days: 90
 
   merge-first:
-    if: false
     name: merge-first on ${{ matrix.db }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30

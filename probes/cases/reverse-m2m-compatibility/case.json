@@ -1,0 +1,1 @@
+{"prs": [1654], "patches": {"1654": [{"file": "simple_history/models.py", "replace": [["reverse, model, using=None, **_", "reverse, model=None, using=None, **_"], ["model._default_manager.using(using)", "model._base_manager.using(using)"]]}]}}

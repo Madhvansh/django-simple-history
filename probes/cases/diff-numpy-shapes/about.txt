@@ -1,0 +1,1 @@
+Arrays of different length: numpy compares [] with [5], and [5] with [5, 5, 5], by broadcasting.

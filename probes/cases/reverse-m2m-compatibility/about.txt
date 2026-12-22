@@ -1,0 +1,1 @@
+A subclass that overrides m2m_changed(), and an object hidden by its default manager.
