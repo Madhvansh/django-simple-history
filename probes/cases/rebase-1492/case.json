@@ -1,0 +1,10 @@
+{
+ "prs": [
+  1492
+ ],
+ "main": false,
+ "union": [
+  "simple_history/tests/models.py"
+ ],
+ "full_suite": true
+}

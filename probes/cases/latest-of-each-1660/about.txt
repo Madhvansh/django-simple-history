@@ -1,0 +1,1 @@
+#1660: identical history_date, several objects, a deletion, as_of().

@@ -1,0 +1,1 @@
+Two m2m_fields whose `through` models are strings defined after the model.

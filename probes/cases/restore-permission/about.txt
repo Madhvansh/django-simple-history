@@ -1,0 +1,1 @@
+HistoricalRevertMixin: a staff user with no permissions sends a plain GET.

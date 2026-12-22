@@ -1,0 +1,1 @@
+#1492 merged keeping both sides of the CHANGES.rst and test-model conflicts.

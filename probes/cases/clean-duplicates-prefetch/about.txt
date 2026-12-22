@@ -1,0 +1,1 @@
+A test for #1480 (#1601 adds none): default manager with prefetch_related().

@@ -1,0 +1,18 @@
+{
+ "prs": [
+  1645
+ ],
+ "patches": {
+  "1645": [
+   {
+    "file": "simple_history/management/commands/clean_duplicate_history.py",
+    "replace": [
+     [
+      ".exclude(**{f\"{pk_name}__in\": all_pks})",
+      ".exclude(**{f\"{pk_name}__in\": model._base_manager.values(pk_name)})"
+     ]
+    ]
+   }
+  ]
+ }
+}

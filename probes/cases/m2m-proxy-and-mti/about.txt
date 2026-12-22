@@ -1,0 +1,1 @@
+m2m change through a proxy of a tracked model, and the reproducer of #1435.

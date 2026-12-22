@@ -1,0 +1,1 @@
+#1645: a pk that was deleted, re-created and deleted again; and a table with more live rows than SQLite allows query parameters.

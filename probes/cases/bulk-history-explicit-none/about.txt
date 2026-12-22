@@ -1,0 +1,1 @@
+bulk_history_create() when an object says _history_user = None on purpose.

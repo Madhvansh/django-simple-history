@@ -1,0 +1,18 @@
+{
+ "prs": [
+  1672
+ ],
+ "patches": {
+  "1672": [
+   {
+    "file": "simple_history/utils.py",
+    "replace": [
+     [
+      "model.objects.only(*attnames)",
+      "model.objects.select_related(None).only(*attnames)"
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+#1181 on SQLite: update_change_reason() on a model with a JSONField.

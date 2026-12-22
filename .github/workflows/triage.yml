@@ -6,6 +6,7 @@ name: PR triage
 on:
   push:
     branches: [triage]
+    paths: ["harness/**"]
 
 permissions: {}
 

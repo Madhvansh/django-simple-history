@@ -1,0 +1,1 @@
+excluded_fields on a model whose default manager uses select_related().

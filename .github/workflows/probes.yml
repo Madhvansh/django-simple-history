@@ -1,0 +1,118 @@
+name: Review probes
+
+# Targeted tests behind the review comments, and a trial merge of the
+# recommended set on every database upstream tests. No secrets, no permissions.
+
+on:
+  push:
+    branches: [triage]
+    paths: ["probes/**", ".github/workflows/probes.yml"]
+
+permissions: {}
+
+env:
+  BASE_SHA: 2ab3ee4cb81f6dab3add20c774b0572c8d40adeb
+
+jobs:
+  probe:
+    name: ${{ matrix.case }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        case:
+          - m2m-string-through
+          - m2m-proxy-and-mti
+          - m2m-multidb
+          - excluded-fields-select-related
+          - diff-custom-user-id
+          - late-field-with-m2m
+          - restore-permission
+          - reverse-one-to-one
+          - clean-duplicates-deleted
+          - clean-duplicates-prefetch
+          - change-reason-null-json
+          - populate-default-date
+          - diff-numpy-values
+          - bulk-history-explicit-none
+          - latest-of-each-1635
+          - latest-of-each-1657
+          - latest-of-each-1660
+          - rebase-1492
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Fetch harness
+        run: >-
+          git clone -q --depth 1 --branch triage
+          "https://github.com/${GITHUB_REPOSITORY}.git" harness-branch
+      - name: Probe
+        env:
+          CASE: ${{ matrix.case }}
+        run: python -I harness-branch/probes/probe.py
+      - name: Keep results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: probe-${{ matrix.case }}
+          path: out/
+          retention-days: 90
+
+  merge-first:
+    name: merge-first on ${{ matrix.db }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        db: [sqlite3, postgres, mysql, mariadb]
+    services:
+      postgres:
+        image: postgres:latest
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: github_actions
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 10s
+          --health-timeout 5s --health-retries 5
+      mysql:
+        image: mysql:latest
+        env:
+          MYSQL_DATABASE: mysql
+          MYSQL_ROOT_PASSWORD: mysql
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping" --health-interval=10s
+          --health-timeout=5s --health-retries=10
+      mariadb:
+        image: mariadb:latest
+        env:
+          MARIADB_DATABASE: mariadb
+          MARIADB_ROOT_PASSWORD: mariadb
+        ports: ["3307:3306"]
+        options: >-
+          --health-cmd="mariadb-admin ping" --health-interval=10s
+          --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Fetch harness
+        run: >-
+          git clone -q --depth 1 --branch triage
+          "https://github.com/${GITHUB_REPOSITORY}.git" harness-branch
+      - name: Merge and test
+        env:
+          DB: ${{ matrix.db }}
+        run: python -I harness-branch/probes/merge_first.py
+      - name: Keep results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: merge-first-${{ matrix.db }}
+          path: out/
+          retention-days: 90
