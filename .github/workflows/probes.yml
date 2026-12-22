@@ -22,24 +22,13 @@ jobs:
       fail-fast: false
       matrix:
         case:
-          - m2m-string-through
-          - m2m-proxy-and-mti
-          - m2m-multidb
-          - excluded-fields-select-related
-          - diff-custom-user-id
-          - late-field-with-m2m
-          - restore-permission
-          - reverse-one-to-one
-          - clean-duplicates-deleted
-          - clean-duplicates-prefetch
-          - change-reason-null-json
-          - populate-default-date
-          - diff-numpy-values
-          - bulk-history-explicit-none
-          - latest-of-each-1635
-          - latest-of-each-1657
-          - latest-of-each-1660
-          - rebase-1492
+          - reverse-add-excluded-fields
+          - delete-with-history-router
+          - diff-custom-user-id-1597
+          - late-field-with-m2m-1597
+          - m2m-multidb-suggested
+          - reverse-one-to-one-suggested
+          - rebase-1492-by-hand
     steps:
       - uses: actions/setup-python@v7
         with:
@@ -61,6 +50,7 @@ jobs:
           retention-days: 90
 
   merge-first:
+    if: false
     name: merge-first on ${{ matrix.db }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30

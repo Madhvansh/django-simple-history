@@ -1,0 +1,13 @@
+{
+ "prs": [
+  1492
+ ],
+ "main": false,
+ "full_suite": true,
+ "union": [
+  "simple_history/tests/models.py"
+ ],
+ "rewrite": {
+  "simple_history/tests/models.py": "\n\nclass ModelWithAllNoDBIndex(models.Model):\n    name = models.CharField(max_length=15, db_index=True)\n    name_no_index = models.CharField(max_length=15)\n    fk = models.ForeignKey(\n        \"Library\", on_delete=models.CASCADE, null=True, related_name=\"+\"\n    )\n    history = HistoricalRecords(no_db_index=\"__all__\")\n"
+ }
+}

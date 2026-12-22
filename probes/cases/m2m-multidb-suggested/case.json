@@ -1,0 +1,28 @@
+{
+ "prs": [
+  1666
+ ],
+ "main": false,
+ "full_suite": true,
+ "patches": {
+  "1666": [
+   {
+    "file": "simple_history/models.py",
+    "replace": [
+     [
+      "through_model.objects.using(instance._state.db)",
+      "through_model.objects.using(\n                router.db_for_write(through_model, instance=instance)\n            )"
+     ],
+     [
+      "[f.name for f in through_model._meta.fields]",
+      "[f.attname for f in through_model._meta.fields]"
+     ],
+     [
+      "from django.db import models\n",
+      "from django.db import models, router\n"
+     ]
+    ]
+   }
+  ]
+ }
+}

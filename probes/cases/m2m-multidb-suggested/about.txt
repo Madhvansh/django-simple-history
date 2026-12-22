@@ -1,0 +1,1 @@
+#1666 with two changes: pick the database with router.db_for_write(), and copy foreign key ids instead of related objects.

@@ -1,0 +1,1 @@
+A field added after class_prepared on a model that also tracks m2m_fields. Same test on #1597.

@@ -1,0 +1,1 @@
+A model with history_user_id_field: who saved is not a change to the object. Same test on #1597.

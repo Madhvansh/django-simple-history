@@ -1,0 +1,1 @@
+#1492 with main's tests/models.py plus the PR's one new model.

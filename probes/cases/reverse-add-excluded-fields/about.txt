@@ -1,0 +1,1 @@
+#1268 and #1408 (no linked PR): reverse .add() when the other side has excluded_fields. #1654 is run to see whether it fixes them too.

@@ -1,0 +1,19 @@
+{
+ "prs": [
+  1653
+ ],
+ "main": false,
+ "patches": {
+  "1653": [
+   {
+    "file": "simple_history/models.py",
+    "replace": [
+     [
+      "if isinstance(exc, queryset.model.DoesNotExist):\n",
+      "if isinstance(exc, queryset.model.DoesNotExist):\n                self.related.set_cached_value(instance, None)\n"
+     ]
+    ]
+   }
+  ]
+ }
+}

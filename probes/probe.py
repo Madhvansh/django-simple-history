@@ -106,6 +106,14 @@ def run_case(python, label):
     return {"(could not load)": (tail or ["no output"])[0][:300]}
 
 
+def rewrite(spec):
+    """Resolve a conflicting file by hand: main's version plus the given text."""
+    for name, extra in spec.items():
+        git("checkout", BASE, "--", name)
+        with open(REPO / name, "a", encoding="utf-8") as fh:
+            fh.write(extra)
+
+
 def patch(spec):
     for item in spec:
         path = REPO / item["file"]
@@ -140,6 +148,7 @@ def main():
         if not ok:
             results[f"PR {pr}"] = {"(merge)": f"conflicts: {', '.join(conflicts)}"}
             continue
+        rewrite(config.get("rewrite", {}))
         results[f"PR {pr}"] = run_case(python, f"pr{pr}")
         if str(pr) in config.get("patches", {}):
             reset()
@@ -149,6 +158,7 @@ def main():
         if config.get("full_suite"):
             reset()
             merge(pr, union=config.get("union", ()))
+            rewrite(config.get("rewrite", {}))
             code, text = sh([python, "runtests.py"], log=f"pr{pr}-suite.log")
             summary = [
                 line
