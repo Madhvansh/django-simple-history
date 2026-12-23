@@ -1,0 +1,1 @@
+Key the m2m history models by history model instead of by class name.

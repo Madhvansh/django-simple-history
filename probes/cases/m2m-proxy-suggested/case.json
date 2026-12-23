@@ -1,0 +1,24 @@
+{
+ "prs": [
+  1438
+ ],
+ "main": false,
+ "full_suite": true,
+ "patches": {
+  "1438": [
+   {
+    "file": "simple_history/models.py",
+    "replace": [
+     [
+      "self.m2m_models[(sender._meta.object_name, field)] = m2m_model",
+      "self.m2m_models[(history_model, field)] = m2m_model"
+     ],
+     [
+      "self.m2m_models[(instance._meta.object_name, field)]",
+      "self.m2m_models[(type(history_instance), field)]"
+     ]
+    ]
+   }
+  ]
+ }
+}

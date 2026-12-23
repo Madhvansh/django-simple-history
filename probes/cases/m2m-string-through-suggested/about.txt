@@ -1,0 +1,1 @@
+Two string through models: pass the field to the deferred function instead of reading the loop variable.

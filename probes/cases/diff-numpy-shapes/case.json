@@ -1,1 +1,22 @@
-{"prs": [1646], "pip": ["numpy"], "patches": {"1646": [{"file": "simple_history/models.py", "replace": [["    result = old_value != new_value\n", "    if getattr(old_value, \"shape\", None) != getattr(new_value, \"shape\", None):\n        return True\n    result = old_value != new_value\n"]]}]}}
+{
+ "prs": [
+  1646
+ ],
+ "pip": [
+  "numpy"
+ ],
+ "patches": {
+  "1646": [
+   {
+    "file": "simple_history/models.py",
+    "replace": [
+     [
+      "    result = old_value != new_value\n",
+      "    if getattr(old_value, \"shape\", None) != getattr(new_value, \"shape\", None):\n        return True\n    result = old_value != new_value\n"
+     ]
+    ]
+   }
+  ]
+ },
+ "full_suite": true
+}

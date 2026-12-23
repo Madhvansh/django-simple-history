@@ -1,0 +1,44 @@
+{
+ "prs": [
+  1593,
+  1596,
+  1597
+ ],
+ "main": false,
+ "full_suite": true,
+ "patches": {
+  "1593": [
+   {
+    "file": "simple_history/models.py",
+    "replace": [
+     [
+      "                \"history_user\",\n                \"history_relation\",\n            }",
+      "                \"history_user\",\n                \"history_user_id\",\n                \"history_relation\",\n            }"
+     ]
+    ]
+   }
+  ],
+  "1596": [
+   {
+    "file": "simple_history/models.py",
+    "replace": [
+     [
+      "                \"history_user\",\n                \"history_relation\",\n            }",
+      "                \"history_user\",\n                \"history_user_id\",\n                \"history_relation\",\n            }"
+     ]
+    ]
+   }
+  ],
+  "1597": [
+   {
+    "file": "simple_history/models.py",
+    "replace": [
+     [
+      "                \"history_user\",\n                \"history_relation\",\n            }",
+      "                \"history_user\",\n                \"history_user_id\",\n                \"history_relation\",\n            }"
+     ]
+    ]
+   }
+  ]
+ }
+}

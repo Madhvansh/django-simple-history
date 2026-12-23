@@ -1,0 +1,1 @@
+Treat history_user_id as an internal field in diff_against().

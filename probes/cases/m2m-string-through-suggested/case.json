@@ -1,0 +1,40 @@
+{
+ "prs": [
+  1359,
+  1390
+ ],
+ "main": false,
+ "full_suite": true,
+ "patches": {
+  "1359": [
+   {
+    "file": "simple_history/models.py",
+    "replace": [
+     [
+      "def resolve_through_model(history_model, through_model):",
+      "def resolve_through_model(history_model, through_model, field):"
+     ],
+     [
+      "resolve_through_model, history_model, field.remote_field.through\n            )",
+      "resolve_through_model,\n                history_model,\n                field.remote_field.through,\n                field=field,\n            )"
+     ]
+    ]
+   }
+  ],
+  "1390": [
+   {
+    "file": "simple_history/models.py",
+    "replace": [
+     [
+      "def resolve_through_model(history_model, through_model):",
+      "def resolve_through_model(history_model, through_model, field):"
+     ],
+     [
+      "resolve_through_model, history_model, field.remote_field.through\n            )",
+      "resolve_through_model,\n                history_model,\n                field.remote_field.through,\n                field=field,\n            )"
+     ]
+    ]
+   }
+  ]
+ }
+}

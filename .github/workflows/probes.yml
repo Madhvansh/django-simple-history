@@ -25,6 +25,13 @@ jobs:
           - change-reason-foreign-key
           - reverse-m2m-compatibility
           - diff-numpy-shapes
+          - clean-duplicates-deleted
+          - excluded-fields-select-related
+          - m2m-multidb-suggested
+          - reverse-one-to-one-suggested
+          - m2m-string-through-suggested
+          - m2m-proxy-suggested
+          - diff-custom-user-id-suggested
     steps:
       - uses: actions/setup-python@v7
         with:

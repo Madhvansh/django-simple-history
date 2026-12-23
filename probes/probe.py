@@ -159,13 +159,17 @@ def main():
             reset()
             merge(pr, union=config.get("union", ()))
             rewrite(config.get("rewrite", {}))
+            spec = config.get("patches", {}).get(str(pr))
+            if spec:
+                patch(spec)
             code, text = sh([python, "runtests.py"], log=f"pr{pr}-suite.log")
             summary = [
                 line
                 for line in text.splitlines()
                 if line.startswith(("Ran ", "OK", "FAILED"))
             ]
-            results[f"PR {pr} full suite"] = {"exit": code, "summary": summary}
+            label = f"PR {pr} + suggested change" if spec else f"PR {pr}"
+            results[f"{label}, full suite"] = {"exit": code, "summary": summary}
     return results
 
 

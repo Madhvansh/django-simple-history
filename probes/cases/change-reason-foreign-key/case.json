@@ -1,1 +1,19 @@
-{"prs": [1434], "patches": {"1434": [{"file": "simple_history/models.py", "replace": [["self.history_change_reason_field.clone()", "copy.deepcopy(self.history_change_reason_field)"]]}]}}
+{
+ "prs": [
+  1434
+ ],
+ "patches": {
+  "1434": [
+   {
+    "file": "simple_history/models.py",
+    "replace": [
+     [
+      "self.history_change_reason_field.clone()",
+      "copy.deepcopy(self.history_change_reason_field)"
+     ]
+    ]
+   }
+  ]
+ },
+ "full_suite": true
+}
