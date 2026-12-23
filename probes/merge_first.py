@@ -13,7 +13,7 @@ os.environ.setdefault("CASE", "merge-first")
 
 import probe  # noqa: E402
 
-ORDER = [1678, 1670, 1664, 1635, 1668, 1653, 1601, 1673]
+ORDER = [1678, 1670, 1664, 1660, 1668, 1653, 1601, 1673]
 PAIRS = [(1666, 1654), (1672, 1661), (1645, 1664), (1645, 1601), (1666, 1672)]
 
 database = os.environ["DB"]
