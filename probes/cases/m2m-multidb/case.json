@@ -1,22 +1,5 @@
 {
  "prs": [
   1666
- ],
- "patches": {
-  "1666": [
-   {
-    "file": "simple_history/models.py",
-    "replace": [
-     [
-      "through_model.objects.using(instance._state.db)",
-      "through_model.objects.using(\n                router.db_for_write(through_model, instance=instance)\n            )"
-     ],
-     [
-      "from django.db import models\n",
-      "from django.db import models, router\n"
-     ]
-    ]
-   }
-  ]
- }
+ ]
 }

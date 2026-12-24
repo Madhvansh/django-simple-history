@@ -22,7 +22,9 @@ jobs:
       fail-fast: false
       matrix:
         case:
-          - change-reason-foreign-key
+          - m2m-multidb
+          - excluded-fields-select-related
+          - excluded-fields-deferred
     steps:
       - uses: actions/setup-python@v7
         with:

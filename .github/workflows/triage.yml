@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pr: [0, 1660, 1668, 1678]
+        pr: [0, 1666, 1672]
     steps:
       - name: Set up Python
         uses: actions/setup-python@v7

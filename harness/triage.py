@@ -1,5 +1,5 @@
 """Triage one upstream pull request. PR=0 means unmodified main (the baseline)."""
-# 23 Dec: repeated for three pull requests after their authors pushed new commits.
+# 25 Dec: repeated for two pull requests after their author pushed new commits.
 
 import json
 import os
